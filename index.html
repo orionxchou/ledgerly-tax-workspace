@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A calm, organized tax-season workspace for independent businesses."
+    />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>Ledgerly — Small business tax workspace</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f7958'/%3E%3Cpath d='M7 23.5 13.2 7h5.6L25 23.5h-5.3L16 13l-3.7 10.5H7Z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=us50-v2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="Ledgerly home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 23.5 13.2 7h5.6L25 23.5h-5.3L16 13l-3.7 10.5H7Z"/><path d="M10 19h12" class="brand-cut"/></svg>
+          </span>
+          <span>ledgerly<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="overview">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            Overview
+          </button>
+          <button class="nav-item" data-view="transactions">
+            <svg viewBox="0 0 24 24"><path d="M4 7h15m0 0-3-3m3 3-3 3M20 17H5m0 0 3 3m-3-3 3-3"/></svg>
+            Transactions <span class="nav-count" id="navCount">0</span>
+          </button>
+          <button class="nav-item" data-view="receipts">
+            <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2v-17Z"/><path d="M9 8h6m-6 4h6"/></svg>
+            Invoices & receipts
+          </button>
+          <button class="nav-item" data-view="tax">
+            <svg viewBox="0 0 24 24"><path d="M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M8 8h8m-8 4h3m-3 4h8m2-4h.01"/></svg>
+            Tax summary
+          </button>
+        </nav>
+
+        <div class="workspace-label tools-label">PREFERENCES</div>
+        <nav class="side-nav" aria-label="Preferences">
+          <button class="nav-item" data-view="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V4a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2.9Z"/></svg>
+            Settings
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <div class="note-spark">✳</div>
+          <strong>Good records, less stress.</strong>
+          <p>Keep your books tidy as you go. Future you says thanks.</p>
+        </div>
+        <button class="profile-button" data-view="settings">
+          <span class="avatar" id="avatarInitials">JD</span>
+          <span class="profile-meta"><strong id="profileName">Jamie Doe</strong><small id="profileBusiness">Studio owner</small></span>
+          <span class="profile-dots">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+          <div class="topbar-right">
+            <div class="language-switcher" role="group" aria-label="Optional form translations">
+              <span class="language-title">FORM HELP</span>
+              <label><input id="showChinese" type="checkbox" /><span>中文</span></label>
+              <label><input id="showSpanish" type="checkbox" /><span>Español</span></label>
+            </div>
+            <div class="year-select-wrap">
+              <span class="year-label">TAX YEAR</span>
+              <select id="taxYear" aria-label="Tax year">
+                <option value="2026">2026</option>
+                <option value="2025" selected>2025</option>
+                <option value="2024">2024</option>
+              </select>
+            </div>
+            <span class="top-divider"></span>
+            <button class="icon-button help-button" aria-label="About this demo" id="aboutButton">?</button>
+          </div>
+        </header>
+
+        <div class="demo-banner">
+          <span class="demo-dot"></span>
+          <span id="demoBannerText"><strong>Demo workspace</strong> · Example figures only. No data leaves this browser.</span>
+          <button id="resetDemo" type="button">Reset sample</button>
+        </div>
+
+        <section class="view active" id="view-overview">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+              <h1>Good morning, <span id="greetingName">Jamie</span> <span class="wave">✳</span></h1>
+              <p class="page-subtitle">Here’s the shape of your business this tax year.</p>
+            </div>
+            <button class="button button-dark" data-open-view="transactions">
+              <span class="plus">＋</span> Add transaction
+            </button>
+          </div>
+
+          <div class="notice-strip">
+            <span class="notice-icon">✦</span>
+            <div><strong>Small steps add up.</strong> You’ve got <span id="uncategorizedCount">0</span> items to review before your books are ready.</div>
+            <button data-open-view="transactions" class="text-button">Review now <span>→</span></button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card income-card">
+              <div class="metric-top"><span>Income</span><span class="metric-icon income-icon">↗</span></div>
+              <div class="metric-value" id="incomeTotal">$0</div>
+              <div class="metric-bottom"><span class="trend positive">↗ <span id="incomeCount">0</span> entries</span><span>this tax year</span></div>
+              <div class="mini-bars" aria-hidden="true"><i style="height:25%"></i><i style="height:39%"></i><i style="height:31%"></i><i style="height:56%"></i><i style="height:49%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:83%"></i><i style="height:95%"></i></div>
+            </article>
+            <article class="metric-card expense-card">
+              <div class="metric-top"><span>Business expenses</span><span class="metric-icon expense-icon">↘</span></div>
+              <div class="metric-value" id="expenseTotal">$0</div>
+              <div class="metric-bottom"><span class="trend neutral">↗ <span id="expenseCount">0</span> entries</span><span>this tax year</span></div>
+              <div class="mini-bars expense-bars" aria-hidden="true"><i style="height:40%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:57%"></i><i style="height:40%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:76%"></i><i style="height:55%"></i><i style="height:82%"></i></div>
+            </article>
+            <article class="metric-card profit-card">
+              <div class="metric-top"><span>Net profit</span><span class="metric-icon profit-icon">⌁</span></div>
+              <div class="metric-value" id="profitTotal">$0</div>
+              <div class="metric-bottom"><span class="profit-caption">Income minus expenses</span><span>year to date</span></div>
+              <div class="profit-graphic" aria-hidden="true"><svg viewBox="0 0 280 60" preserveAspectRatio="none"><path d="M0 49 C22 43 27 52 46 37 S76 38 94 32 S121 43 141 24 S177 29 194 17 S223 22 241 10 S263 14 280 3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M0 49 C22 43 27 52 46 37 S76 38 94 32 S121 43 141 24 S177 29 194 17 S223 22 241 10 S263 14 280 3V60H0Z" fill="url(#profitFill)" opacity=".18"/><defs><linearGradient id="profitFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#487861"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg></div>
+            </article>
+            <article class="metric-card reserve-card">
+              <div class="metric-top"><span>Tax set-aside</span><span class="metric-icon reserve-icon">◷</span></div>
+              <div class="metric-value" id="reserveTotal">$0</div>
+              <div class="metric-bottom"><span class="reserve-caption"><span class="reserve-dot"></span><span id="reserveRateLabel">25%</span> planning rate</span><button class="inline-edit" data-open-view="settings">Adjust ↗</button></div>
+              <div class="reserve-progress"><span id="reserveProgress"></span></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel activity-panel">
+              <div class="panel-heading">
+                <div><h2>Recent activity</h2><p>Your latest money moves</p></div>
+                <button class="subtle-button" data-open-view="transactions">View all <span>→</span></button>
+              </div>
+              <div class="activity-list" id="recentActivity"></div>
+            </section>
+
+            <section class="panel tax-panel">
+              <div class="panel-heading">
+                <div><h2>Tax snapshot</h2><p>A planning estimate, not tax advice</p></div>
+                <span class="spark-tag">✦ LIVE</span>
+              </div>
+              <div class="jurisdiction-mini">
+                <span class="flag" id="countryFlag">🇺🇸</span>
+                <div><strong id="jurisdictionName">United States · California</strong><small id="entityLabel">Sole proprietor</small></div>
+                <button class="icon-button small-arrow" data-open-view="settings" aria-label="Change tax region">↗</button>
+              </div>
+              <div class="tax-breakdown">
+                <div><span>Gross income</span><strong id="snapshotIncome">$0</strong></div>
+                <div><span>Business expenses</span><strong id="snapshotExpenses">−$0</strong></div>
+                <div class="total-row"><span>Estimated taxable profit</span><strong id="snapshotProfit">$0</strong></div>
+              </div>
+              <button class="button button-outline full-button" data-open-view="tax">Explore tax summary <span>→</span></button>
+            </section>
+          </div>
+
+          <section class="panel getting-started">
+            <div class="start-icon">✷</div>
+            <div class="start-copy"><h2>Ready for your next client?</h2><p>Create a polished invoice, then keep the payment neatly in your books.</p></div>
+            <button class="button button-light" data-open-view="receipts">Create an invoice <span>→</span></button>
+            <span class="start-decoration">✳</span>
+          </section>
+          <footer class="app-footer"><span>Made for the people behind small businesses.</span><span>Ledgerly preview <i></i> Data stored on this device</span></footer>
+        </section>
+
+        <section class="view" id="view-transactions">
+          <div class="page-heading">
+            <div><p class="eyebrow">KEEP THE BOOKS IN GOOD SHAPE</p><h1>Transactions</h1><p class="page-subtitle">One tidy place for money in and money out.</p></div>
+            <div class="heading-actions"><button class="button button-outline" id="exportCsv">↓ Export CSV</button><button class="button button-dark" id="showTransactionForm"><span class="plus">＋</span> Add transaction</button></div>
+          </div>
+          <div class="ledger-stats">
+            <div><span>Money in</span><strong id="ledgerIncome">$0</strong></div>
+            <div><span>Money out</span><strong id="ledgerExpenses">$0</strong></div>
+            <div><span>Net</span><strong id="ledgerNet">$0</strong></div>
+            <div><span>Entries</span><strong id="ledgerCount">0</strong></div>
+          </div>
+          <form class="panel entry-form hidden" id="transactionForm">
+            <div class="form-header"><div><h2>Add a transaction</h2><p>Keep a record of what came in or went out.</p></div><button type="button" class="icon-button close-form" aria-label="Close form">×</button></div>
+            <div class="form-grid">
+              <label data-translation-key="description">Description<input name="description" placeholder="e.g. Brand identity project" required maxlength="80" /></label>
+              <label data-translation-key="amount">Amount <div class="input-with-prefix"><span id="currencyPrefix">$</span><input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></label>
+              <label data-translation-key="type">Type<select name="type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
+              <label data-translation-key="category">Category<select name="category" id="transactionCategory"></select></label>
+              <label data-translation-key="date">Date<input name="date" type="date" required /></label>
+              <label data-translation-key="note">Note (optional)<input name="note" placeholder="Add a note" maxlength="120" /></label>
+            </div>
+            <div class="form-footer"><span class="privacy-note">🔒 Saved only in this browser</span><button class="button button-dark" type="submit">Save transaction</button></div>
+          </form>
+          <section class="panel ledger-panel">
+            <div class="ledger-toolbar"><div><h2>All transactions</h2><p id="transactionRange">For tax year 2025</p></div><div class="ledger-filters"><label class="search-box"><span>⌕</span><input id="transactionSearch" placeholder="Search transactions" aria-label="Search transactions" /></label><select id="typeFilter" aria-label="Filter by type"><option value="all">All activity</option><option value="income">Income</option><option value="expense">Expenses</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="amount-heading">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+            <div class="empty-state hidden" id="emptyTransactions"><div>↗</div><strong>No transactions yet</strong><p>Add your first income or expense to see your books come together.</p><button class="button button-dark" id="emptyAddTransaction">Add a transaction</button></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-receipts">
+          <div class="page-heading">
+            <div><p class="eyebrow">A LITTLE POLISH GOES A LONG WAY</p><h1>Invoices & receipts</h1><p class="page-subtitle">Create branded invoices and log the income in one go.</p></div>
+            <button class="button button-dark" id="printReceipt"><span class="plus">＋</span> Print / save PDF</button>
+          </div>
+          <div class="receipt-layout">
+            <form class="panel receipt-builder" id="receiptForm">
+              <div class="panel-heading"><div><h2>Make it yours</h2><p>Fill in the details for your next invoice.</p></div><span class="step-badge">01</span></div>
+              <label class="logo-upload" for="logoUpload">
+                <span class="logo-preview" id="logoPreview">＋</span>
+                <span><strong>Add your logo</strong><small>PNG or JPG · Stored on this device</small></span>
+                <input id="logoUpload" type="file" accept="image/png,image/jpeg,image/webp" />
+              </label>
+              <div class="form-grid single-column">
+                <label data-translation-key="businessName">Your business name<input id="receiptBusiness" name="business" placeholder="e.g. Fieldwork Studio" maxlength="60" /></label>
+                <label data-translation-key="clientName">Client name<input name="client" placeholder="e.g. Morgan Lee" required maxlength="60" /></label>
+                <label data-translation-key="workDescription">What was the work?<input name="item" placeholder="e.g. Website design — final milestone" required maxlength="100" /></label>
+                <div class="form-grid two-col">
+                  <label data-translation-key="amount">Amount <div class="input-with-prefix"><span id="receiptCurrency">$</span><input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></label>
+                  <label data-translation-key="taxVat">Tax / VAT (%)<input name="tax" type="number" min="0" max="100" step="0.01" value="0" /></label>
+                </div>
+                <div class="form-grid two-col">
+                  <label data-translation-key="invoiceDate">Invoice date<input name="date" type="date" required /></label>
+                  <label data-translation-key="invoiceNumber">Invoice number<input name="number" placeholder="INV-001" maxlength="20" required /></label>
+                </div>
+                <label data-translation-key="paymentNote">Payment note<input name="note" placeholder="e.g. Thank you — due within 14 days" maxlength="100" /></label>
+              </div>
+              <div class="form-footer"><span class="privacy-note">🔒 No account needed</span><button class="button button-dark" type="submit">Save & add to books</button></div>
+            </form>
+            <div class="receipt-preview-wrap">
+              <div class="preview-label"><span>LIVE PREVIEW</span><span>INVOICE</span></div>
+              <article class="receipt-paper" id="receiptPaper">
+                <div class="paper-top"><div class="paper-brand"><span class="paper-logo" id="paperLogo">L.</span><strong id="previewBusiness">Your Studio</strong></div><div class="invoice-word">INVOICE <span id="previewNumber">INV-001</span></div></div>
+                <div class="paper-rule"></div>
+                <div class="paper-meta"><div><small>BILLED TO</small><strong id="previewClient">Your client</strong></div><div><small>ISSUED</small><strong id="previewDate">Today</strong></div></div>
+                <div class="paper-table-head"><span>DESCRIPTION</span><span>AMOUNT</span></div>
+                <div class="paper-line"><span id="previewItem">Your brilliant work</span><strong id="previewSubtotal">$0.00</strong></div>
+                <div class="paper-total"><div><span>Subtotal</span><span id="previewSubtotal2">$0.00</span></div><div><span>Tax / VAT <i id="previewTaxRate">0%</i></span><span id="previewTax">$0.00</span></div><div class="grand-total"><strong>Total due</strong><strong id="previewTotal">$0.00</strong></div></div>
+                <p class="paper-note" id="previewNote">Thank you for your business.</p>
+                <div class="paper-bottom">CREATED WITH CARE <span>ledgerly.</span></div>
+              </article>
+              <div class="preview-footnote">Preview only · Add your real business and tax details before issuing.</div>
+            </div>
+          </div>
+          <section class="panel saved-receipts-panel"><div class="panel-heading"><div><h2>Recently recorded</h2><p>Invoices saved to your transaction list</p></div><button class="subtle-button" data-open-view="transactions">View transactions →</button></div><div class="saved-receipts-list" id="savedReceiptsList"></div></section>
+        </section>
+
+        <section class="view" id="view-tax">
+          <div class="page-heading">
+            <div><p class="eyebrow">A CLEARER PICTURE, NOT A TAX RETURN</p><h1>Tax summary</h1><p class="page-subtitle">See your activity mapped into a draft outline for review.</p></div>
+            <button class="button button-outline" id="downloadTaxSummary">↓ Download summary</button>
+          </div>
+          <div class="tax-disclaimer"><span>ⓘ</span><div><strong>Planning preview only</strong><p>This estimate uses a rate you choose and does not apply deductions, credits, thresholds, or state/local rules. It is not tax advice or an official government form. Verify current rules with the relevant tax authority or a qualified professional.</p></div></div>
+          <section class="panel official-guidance-panel" id="officialGuidancePanel">
+            <div class="panel-heading">
+              <div><h2>Official UK guidance</h2><p>Live references from GOV.UK · Supporting information, not an automated tax-rule engine.</p></div>
+              <button class="button button-outline" id="refreshUkGuidance" type="button">↻ Check for updates</button>
+            </div>
+            <div class="guidance-status-row"><span class="guidance-status-dot" id="guidanceStatusDot"></span><span id="ukGuidanceStatus" role="status">Guidance refreshes when you select the UK.</span><span class="guidance-updated" id="ukGuidanceFetched"></span></div>
+            <div class="guidance-sources" id="ukGuidanceSources"><div class="guidance-empty">Select the United Kingdom to load official guidance references.</div></div>
+          </section>
+          <section class="panel us-guidance-panel hidden" id="usGuidancePanel">
+            <div class="panel-heading">
+              <div><h2>United States filing map</h2><p id="usGuidanceState">IRS federal basics + selected state reference</p></div>
+              <span class="draft-pill">REFERENCE ONLY</span>
+            </div>
+            <div class="us-federal-links">
+              <a href="https://www.irs.gov/forms-pubs/about-schedule-c-form-1040" target="_blank" rel="noopener noreferrer">IRS Schedule C <span>↗</span></a>
+              <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center" target="_blank" rel="noopener noreferrer">IRS self-employed tax center <span>↗</span></a>
+              <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" target="_blank" rel="noopener noreferrer">IRS estimated taxes <span>↗</span></a>
+              <a href="https://www.usa.gov/state-taxes" target="_blank" rel="noopener noreferrer">USA.gov state tax agency directory <span>↗</span></a>
+            </div>
+            <div class="state-source-card">
+              <span class="state-source-icon">⌖</span>
+              <div><strong id="stateSourceTitle">California state tax authority</strong><small>Official state agency directory · choose your state to update this reference</small></div>
+              <a href="https://www.usa.gov/state-taxes" target="_blank" rel="noopener noreferrer">Open directory ↗</a>
+            </div>
+            <div class="state-data-status"><span class="guidance-status-dot warning"></span><span>No verified live state-rule feed is connected. State forms, rates, thresholds and local rules are not calculated.</span></div>
+            <div class="us-checklist-heading"><strong>State-specific items to verify</strong><span>Saved per state · tax year</span></div>
+            <div class="us-state-checklist" id="usStateChecklist"></div>
+            <p class="us-source-note">This directory does not fetch or certify each state's current tax law. State income, sales/use, local and filing rules vary. Open the relevant state agency source and confirm applicability before filing.</p>
+          </section>
+          <div class="tax-workspace">
+            <section class="panel tax-controls">
+              <div class="panel-heading"><div><h2>Your filing profile</h2><p>Choose the location and business type to preview.</p></div></div>
+              <label data-translation-key="country">Country<select id="countrySelect"><option value="UK">United Kingdom</option><option value="US">United States</option></select></label>
+              <label id="usRegionWrap" data-translation-key="state">State<select id="usRegion"></select></label>
+              <label id="ukRegionWrap" class="hidden" data-translation-key="ukRegion">UK tax region<select id="ukRegion"><option value="England">England</option><option value="Wales">Wales</option><option value="Scotland">Scotland</option><option value="Northern Ireland">Northern Ireland</option></select></label>
+              <label data-translation-key="businessStructure">Business structure<select id="entitySelect"><option value="sole">Sole proprietor / self-employed</option><option value="single">Single-member LLC</option><option value="partnership">Partnership</option><option value="company">Limited company / corporation</option></select></label>
+              <label data-translation-key="planningRate">Planning set-aside rate <span class="label-hint">Your own estimate — not a statutory rate</span><div class="input-with-suffix"><input id="planningRate" type="number" min="0" max="100" step="0.5" value="25" /><span>%</span></div></label>
+              <div class="tax-control-note" id="localConventions" data-translation-key="localConventions">UK: GBP (£), HMRC / Self Assessment / VAT; tax year 6 April–5 April; dates shown day/month/year. The demo does not apply current tax rules. Currency changes do not convert amounts.</div>
+            </section>
+            <section class="tax-document">
+              <div class="document-toolbar"><div><span class="document-icon">▤</span><div><strong id="formTitle">Schedule C · Draft preview</strong><small>Form outline · Not for filing</small></div></div><span class="draft-pill">DRAFT</span></div>
+              <div class="document-page">
+                <div class="document-heading"><span id="authorityLabel">UNITED STATES · IRS</span><h2 id="documentFormName">Schedule C</h2><p id="documentFormSubtitle">Profit or Loss From Business (draft mapping)</p></div>
+                <div class="doc-field"><span>Tax year</span><strong id="documentYear">2025</strong></div>
+                <div class="doc-field"><span>Taxpayer / business</span><strong id="documentBusiness">Jamie Doe</strong></div>
+                <div class="doc-section-title">INCOME</div>
+                <div class="doc-field"><span id="grossLabel" data-translation-key="grossIncome">Gross receipts or sales</span><strong id="formIncome">$0.00</strong></div>
+                <div class="doc-section-title">EXPENSES & PROFIT</div>
+                <div class="doc-field"><span id="expenseLabel" data-translation-key="businessExpenses">Business expenses</span><strong id="formExpenses">$0.00</strong></div>
+                <div class="doc-field emphasized"><span id="profitLabel" data-translation-key="netProfit">Net profit (draft)</span><strong id="formProfit">$0.00</strong></div>
+                <div class="doc-field estimate-line"><span>Personal planning set-aside (<b id="formRate">25%</b>)</span><strong id="formEstimate">$0.00</strong></div>
+                <div class="document-footnote" id="documentFootnote">Illustrative category mapping only. Confirm eligibility, deductions and filing requirements with the IRS or a qualified tax professional.</div>
+              </div>
+              <button class="button button-dark full-button" id="printTaxSummary">Print draft preview <span>↗</span></button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading">
+            <div><p class="eyebrow">MAKE THIS SPACE YOURS</p><h1>Settings</h1><p class="page-subtitle">A few details make your workspace feel like yours.</p></div>
+          </div>
+          <div class="settings-grid">
+            <form class="panel settings-card" id="profileForm"><div class="panel-heading"><div><h2>Business profile</h2><p>Used in your workspace and invoice previews.</p></div><span class="settings-icon">◉</span></div>
+              <label data-translation-key="yourName">Your name<input name="name" id="settingsName" maxlength="60" value="Jamie Doe" required /></label>
+              <label data-translation-key="businessName">Business name<input name="business" id="settingsBusiness" maxlength="60" value="Fieldwork Studio" required /></label>
+              <label data-translation-key="businessType">Business type<select id="settingsType"><option value="creative">Creative / consulting</option><option value="bakery">Baking & food sales</option><option value="driver">Rideshare & delivery driving</option><option value="trades">Trades (plumbing, electrical, construction)</option><option value="pet-care">Dog walking & pet care</option><option value="wellness">Massage & wellness</option><option value="companionship">Companionship & personal services</option><option value="creator">Influencer & content creator</option><option value="other">Other / custom</option></select></label>
+              <label id="customIndustryWrap" class="hidden" data-translation-key="customIndustry">Describe your business<input id="customIndustry" maxlength="60" placeholder="e.g. Mobile bicycle repair" /></label>
+              <div class="form-footer"><span class="privacy-note">🔒 Stored on this device</span><button class="button button-dark">Save profile</button></div>
+            </form>
+            <section class="panel settings-card"><div class="panel-heading"><div><h2>Workspace defaults</h2><p>Set the context for your tax-year planning.</p></div><span class="settings-icon">⌖</span></div>
+              <label data-translation-key="homeCurrency">Home currency<select id="currencySelect"><option value="USD">USD · US Dollar</option><option value="GBP">GBP · British Pound</option></select></label>
+              <label data-translation-key="planningRate">Planning set-aside rate<div class="input-with-suffix"><input id="settingsRate" type="number" min="0" max="100" step="0.5" value="25" /><span>%</span></div></label>
+              <div class="settings-info"><span>✦</span><p>Choose a personal planning percentage as a reminder to set money aside. Ledgerly does not determine your tax liability.</p></div>
+              <button class="button button-outline" id="saveDefaults">Save preferences</button>
+            </section>
+            <section class="panel settings-card industry-card">
+              <div class="panel-heading"><div><h2>Your industry, your checklist</h2><p>Practical recordkeeping prompts tailored to your kind of work.</p></div><span class="settings-icon">✳</span></div>
+              <div class="industry-disclaimer">These are prompts to help organize records—not advice about what is deductible or taxable.</div>
+              <div class="industry-prompts" id="industryPrompts"></div>
+              <form class="custom-prompt-form" id="customPromptForm">
+                <label for="customPrompt" data-translation-key="customPrompt">Add a question or record you want to track</label>
+                <div><input id="customPrompt" maxlength="120" placeholder="e.g. Track travel between client visits" required /><button class="button button-dark" type="submit">Add prompt</button></div>
+              </form>
+            </section>
+            <section class="panel settings-card data-card"><div class="panel-heading"><div><h2>Your data stays yours</h2><p>Local-first by design.</p></div><span class="settings-icon">⌑</span></div>
+              <div class="data-row"><span>Workspace storage</span><strong><i></i> This browser only</strong></div>
+              <div class="data-row"><span>Transactions</span><strong id="settingsTransactionCount">0 records</strong></div>
+              <div class="data-row"><span>Logo</span><strong id="settingsLogoStatus">Not added</strong></div>
+              <button class="button button-danger" id="clearData">Clear workspace data</button>
+            </section>
+          </div>
+        </section>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <dialog id="aboutDialog" class="about-dialog">
+      <form method="dialog"><button class="dialog-close" aria-label="Close">×</button><span class="dialog-mark">✳</span><p class="eyebrow">A FRIENDLIER WAY TO GET ORGANIZED</p><h2>Money admin, made a little lighter.</h2><p>Ledgerly is a concept workspace for independent workers and small businesses. It helps organize records and preview a tax summary—without pretending to replace a tax professional or official filing software.</p><div class="dialog-note">Demo data is fictional. Records are stored in your browser’s local storage and are not sent to a server.</div><button class="button button-dark dialog-done">Got it</button></form>
+    </dialog>
+
+    <script src="app.js?v=us50-v2"></script>
+  </body>
+</html>
