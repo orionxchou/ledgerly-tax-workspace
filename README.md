@@ -1,5 +1,10 @@
 # Ledgerly
 
+> **Don't want to install Python or run a terminal?**  
+> If you just want a ready-made offline spreadsheet for UK Self Assessment & Making Tax Digital (MTD) quarterly prep, grab the **UK Sole Trader & Landlord MTD Quarterly Bookkeeping Tracker** (Excel + Google Sheets, GBP `£`-ready, one-time purchase, no subscription).  
+> **New Year 50% Off (`$9.50`, reg. `$19` through Jan 1 US time):** [Get the Spreadsheet Version with code NY2027](https://steadykithq.gumroad.com/l/uk-mtd-quarterly-bookkeeping-tracker/NY2027?utm_source=github&utm_medium=readme&utm_campaign=uk_mtd_ny2027)  
+> *(Plus more multi-currency small-business templates at [SteadyKit](https://steadykithq.gumroad.com?utm_source=github&utm_medium=readme&utm_campaign=uk_mtd_ny2027).)*
+
 Ledgerly is a local-first workspace concept for UK sole traders and independent workers. It organizes transactions, creates branded invoices, and displays official tax-guidance references alongside industry-specific recordkeeping prompts.
 
 ## Run locally
